@@ -60,6 +60,9 @@ internal class PlaylistsFragment : BaseFragment(R.layout.fragment_playlist) {
     }
 
     private fun browsePlaylist(playlist: PlaylistUiState, holder: PlaylistsAdapter.ViewHolder) {
+        val navController = findNavController()
+        if (navController.currentDestination?.id != R.id.fragment_home) return
+
         requireParentFragment().apply {
             exitTransition = Hold().apply {
                 duration = resources.getInteger(CoreUiR.integer.ui_motion_duration_large).toLong()
@@ -68,7 +71,7 @@ internal class PlaylistsFragment : BaseFragment(R.layout.fragment_playlist) {
             reenterTransition = null
         }
 
-        findNavController().navigate(
+        navController.navigate(
             HomeFragmentDirections.browsePlaylistContent(playlist.id.encoded),
             FragmentNavigatorExtras(holder.itemView to playlist.id.encoded)
         )
